@@ -1,30 +1,436 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Ryszard Sułkowski Home Page</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
-  </head>
-  <body>
-      <div class = "container">
-        <div class="row">
-            <div class="col">
-                <div class="card">
-                    <div class="card-body">
-                        <img src="assets/profile.svg" class="card-img-top" alt="profile" style="max-width: 200px; max-height: 200px;">
-                        <img src="assets/kcp_badge.svg" class="card-img-top" alt="kcp_badge" style="max-width: 100px; max-height: 100px;">
-                        <div class="card-title focus-ring">
-                          <h1>Ryszard Sułkowski - KCP, PSM I</h1>
-                          <h2>Software Engineering Manager</h2>
-                        </div>
-                      <div class="card-text">
-                          <p>Initial Home Page to provide useful information about myself.<span class="badge bg-primary">New</span></p>
-                          <div class="alert alert-warning" role="alert">The page is under construction.</div>
-                      </div>
-                    </div>
-                  </div>
-            </div>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryszard Sułkowski Home Page</title>
+  <meta name="description" content="Ryszard Sułkowski (KCP, PSM I) — Software Engineering Manager. Personal home page and projects, including Latarnik Specjalności SWPS." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: rgba(29, 78, 216, 0.1);
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 10px 28px rgba(15, 23, 42, 0.05);
+      --radius: 18px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --bg-card: #111827;
+        --bg-subtle: #1e293b;
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: #1f2937;
+        --border-strong: #334155;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --amber-bg: rgba(245, 158, 11, 0.12);
+        --amber-border: rgba(245, 158, 11, 0.3);
+        --amber-text: #fcd34d;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, var(--primary-soft), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    main.container {
+      flex: 1;
+      padding-top: clamp(24px, 5vw, 56px);
+      padding-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow: var(--shadow);
+      container-type: inline-size;
+    }
+
+    /* Profile section */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .profile-visuals {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-wrap {
+      width: 112px;
+      aspect-ratio: 1;
+      border-radius: 20px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      color: #0f172a;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .kcp-badge {
+      width: 108px;
+      height: auto;
+      aspect-ratio: 575 / 350;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .profile-content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile-header h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 1.1rem + 2vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .profile-role {
+      margin: 6px 0 0;
+      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem);
+      font-weight: 600;
+      color: var(--primary);
+      text-wrap: balance;
+    }
+
+    .intro-row {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--text-muted);
+      text-wrap: pretty;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .status-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      align-self: flex-start;
+    }
+
+    @container (max-width: 560px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-visuals {
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+
+      .avatar-wrap {
+        width: 84px;
+        padding: 14px;
+      }
+
+      .kcp-badge {
+        width: 96px;
+      }
+    }
+
+    /* Projects section */
+    .section-heading {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .project-card {
+      position: relative;
+      border-left: 4px solid var(--primary);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .project-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .project-icon {
+      width: 52px;
+      aspect-ratio: 1;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .project-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .project-body h3 {
+      margin: 0;
+      font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.45rem);
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .project-body h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .project-body h3 a:hover {
+      color: var(--primary);
+    }
+
+    .project-body p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--text-muted);
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:focus-visible,
+    .project-body h3 a:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .project-highlights {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    @container (max-width: 520px) {
+      .project-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-labelledby="profile-name">
+      <div class="profile-layout">
+        <div class="profile-visuals">
+          <div class="avatar-wrap">
+            <img src="assets/profile.svg" alt="Profile icon for Ryszard Sułkowski" />
+          </div>
+          <img src="assets/kcp_badge.svg" class="kcp-badge" alt="Kanban Coaching Professional (KCP) badge" />
+        </div>
+
+        <div class="profile-content">
+          <header class="profile-header">
+            <h1 id="profile-name">Ryszard Sułkowski - KCP, PSM I</h1>
+            <h2 class="profile-role">Software Engineering Manager</h2>
+          </header>
+
+          <p class="intro-row">
+            <span>Initial Home Page to provide useful information about myself.</span>
+            <span class="pill-badge">New</span>
+          </p>
+
+          <div class="status-notice" role="status">
+            <span aria-hidden="true">🚧</span>
+            <span>The page is under construction.</span>
+          </div>
         </div>
       </div>
-      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  </body>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 class="section-heading" id="projects-heading">Projects &amp; Tools</h2>
+
+      <article class="card project-card" lang="pl">
+        <div class="project-layout">
+          <div class="project-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="2.2" />
+              <path d="M14 5.5L17.2 14L14 22.5L10.8 14L14 5.5Z" fill="currentColor" />
+              <circle cx="14" cy="14" r="2.2" fill="var(--bg-card)" />
+            </svg>
+          </div>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="tag">Psychologia SWPS · Warszawa</span>
+              <span class="tag">32 pytania · 4 specjalności</span>
+            </div>
+
+            <h3>
+              <a href="./latarnik-swps/">Latarnik Specjalności SWPS</a>
+            </h3>
+
+            <p>
+              Interaktywny test 32 pytań pomagający wybrać specjalność z psychologii na SWPS
+              (Wydział Psychologii w Warszawie, program 2025/2026) — z wagami ważności ★,
+              spersonalizowanym wyjaśnieniem wyniku oraz porównaniem wszystkich 4 specjalności i siatek 12 przedmiotów.
+            </p>
+
+            <div class="project-actions">
+              <a class="btn-primary" href="./latarnik-swps/">Otwórz Latarnik Specjalności →</a>
+              <span class="project-highlights">100% lokalnie w przeglądarce</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ryszard Sułkowski · rsulkowski.github.io</p>
+    </div>
+  </footer>
+</body>
 </html>

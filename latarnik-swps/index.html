@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latarnik Specjalności SWPS — Psychologia (Warszawa)</title>
+  <meta name="description" content="Interaktywny Latarnik Specjalności SWPS oparty na nagraniach ze spotkań specjalnościowych oraz harmonogramie studiów 2025/2026. Sprawdź, która z 4 specjalności z psychologii pasuje do Ciebie najbardziej." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" id="nav-home" type="button" aria-label="Strona główna">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="2.2" />
+            <path d="M14 5.5L17.2 14L14 22.5L10.8 14L14 5.5Z" fill="currentColor" />
+            <circle cx="14" cy="14" r="2.2" fill="var(--bg-card)" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Latarnik Specjalności</strong>
+          <small>Psychologia SWPS · Warszawa</small>
+        </span>
+      </button>
+
+      <nav class="topnav" aria-label="Nawigacja główna">
+        <a class="nav-back" href="../">← rsulkowski.github.io</a>
+        <button class="nav-pill" id="nav-quiz" type="button">Test (32)</button>
+        <button class="nav-pill" id="nav-compare" type="button">Porównaj 4 specjalności</button>
+        <button class="nav-pill hidden" id="nav-results" type="button">Moje wyniki</button>
+        <button class="icon-btn" id="theme-toggle" type="button" title="Przełącz motyw jasny/ciemny" aria-label="Przełącz motyw jasny/ciemny">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content" id="app-root">
+    <!-- VIEW: START -->
+    <section id="view-start" class="view">
+      <div class="hero card">
+        <div class="hero-badge">Wydział Psychologii w Warszawie · Program 2025/2026</div>
+        <h1>Która specjalność z psychologii na SWPS pasuje do Ciebie najbardziej?</h1>
+        <p class="hero-lead">
+          Odpowiedz na <strong>32 konkretne stwierdzenia</strong> w skali 5-stopniowej (z możliwością oznaczenia pytań szczególnie ważnych ★),
+          a narzędzie wyliczy Twoje dopasowanie do wszystkich czterech specjalności i dokładnie wyjaśni, <strong>dlaczego wyszedł taki wynik</strong> —
+          na podstawie nagrań ze spotkań specjalnościowych i oficjalnego programu studiów.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="btn-start-quiz" type="button">
+            Rozpocznij test (32 pytania)
+          </button>
+          <button class="btn btn-secondary btn-lg hidden" id="btn-resume-quiz" type="button">
+            Wznów zapisany test
+          </button>
+          <button class="btn btn-ghost btn-lg" id="btn-open-compare" type="button">
+            Porównaj wszystkie 4 specjalności
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <span>⏱ ok. 6–7 minut</span>
+          <span>★ Waga ×2 dla kluczowych pytań</span>
+          <span>🔒 100% lokalnie w przeglądarce (bez wysyłania danych)</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Cztery specjalności w zestawieniu</h2>
+      <div class="spec-grid" id="start-spec-grid"></div>
+
+      <div class="card info-banner">
+        <h3>Jak działa algorytm?</h3>
+        <p>
+          Podobnie jak w <em>Latarniku Wyborczym</em>, każde stwierdzenie ma przypisany profil zgodności dla czterech specjalności, opracowany na bazie
+          transkrypcji spotkań z koordynatorami oraz siatki 12 przedmiotów specjalnościowych (semestry 5–7). Algorytm liczy ważoną zgodność Twoich odpowiedzi
+          z każdym profilem, a następnie generuje spersonalizowane uzasadnienie, listę potencjalnych rozbieżności oraz pełną porównywarkę pytanie po pytaniu.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW: QUIZ -->
+    <section id="view-quiz" class="view hidden" aria-live="polite">
+      <div class="quiz-header card">
+        <div class="quiz-progress-top">
+          <span class="block-tag" id="quiz-block-tag">Blok</span>
+          <span class="quiz-counter" id="quiz-counter">Pytanie 1 z 32</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="32" aria-valuenow="1" id="quiz-progressbar">
+          <div class="progress-fill" id="quiz-progress-fill" style="width: 3%"></div>
+        </div>
+        <div class="dot-strip" id="quiz-dot-strip" aria-label="Szybka nawigacja po pytaniach"></div>
+      </div>
+
+      <article class="card question-card">
+        <div class="question-meta-row">
+          <span class="axis-pill" id="quiz-axis-pill">Obszar</span>
+          <button class="star-toggle" id="btn-star-toggle" type="button" aria-pressed="false">
+            <span class="star-icon" aria-hidden="true">☆</span>
+            <span>Ważne dla mnie (waga ×2)</span>
+          </button>
+        </div>
+
+        <h2 class="question-text" id="quiz-question-text">Treść pytania</h2>
+        <p class="question-help" id="quiz-question-help"></p>
+
+        <div class="likert-list" id="quiz-options" role="radiogroup" aria-label="Skala odpowiedzi"></div>
+
+        <div class="question-footer">
+          <button class="btn btn-ghost" id="btn-prev" type="button">← Poprzednie</button>
+          <div class="question-footer-right">
+            <span class="kbd-hint">Skróty: 1–5 odpowiedź · W gwiazdka · ←/→ nawigacja</span>
+            <button class="btn btn-secondary" id="btn-next" type="button">Następne →</button>
+            <button class="btn btn-primary hidden" id="btn-finish" type="button">Zobacz mój wynik →</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW: RESULTS -->
+    <section id="view-results" class="view hidden">
+      <div class="card winner-hero" id="results-winner-hero"></div>
+
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <div class="card-head">
+            <h3>Ranking dopasowania</h3>
+            <p class="muted">Procentowa zgodność Twoich odpowiedzi z profilem każdej specjalności</p>
+          </div>
+          <div id="results-bar-chart" class="bar-chart"></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-head">
+            <h3>Mapa Twoich preferencji</h3>
+            <p class="muted">Twój profil na 6 osiach nałożony na wybraną specjalność</p>
+          </div>
+          <div class="radar-controls" id="radar-spec-switcher"></div>
+          <div id="results-radar-chart" class="radar-wrap"></div>
+        </div>
+      </div>
+
+      <!-- Personalized explanation -->
+      <div class="card explain-card" id="results-why-card">
+        <div class="card-head">
+          <h3 id="why-heading">Dlaczego właśnie ta specjalność?</h3>
+          <p class="muted" id="why-subheading">
+            Najważniejsze stwierdzenia z Twojego testu, które najsilniej naprowadziły algorytm na ten wynik, wraz z konkretami ze spotkań i programu studiów.
+          </p>
+        </div>
+        <div id="why-drivers-list" class="drivers-list"></div>
+
+        <div id="why-tensions-section" class="tensions-box hidden">
+          <h4>Na co warto zwrócić uwagę (rozbieżności w Twoich odpowiedziach)</h4>
+          <p class="muted">Te odpowiedzi wskazują obszary, w których rekomendowana specjalność może różnić się od części Twoich oczekiwań:</p>
+          <div id="why-tensions-list" class="tensions-list"></div>
+        </div>
+      </div>
+
+      <!-- Specialization deep-dive tabs -->
+      <div class="card deepdive-card">
+        <div class="card-head">
+          <h3>Szczegółowy profil specjalności i lista 12 przedmiotów</h3>
+          <p class="muted">Przełączaj zakładki, aby sprawdzić program z harmonogramu 2025/2026, praktyki, certyfikaty oraz mity obalone na spotkaniach.</p>
+        </div>
+        <div class="tabs-bar" id="results-spec-tabs" role="tablist"></div>
+        <div id="results-spec-detail" class="spec-detail-panel"></div>
+      </div>
+
+      <!-- Question-by-question breakdown -->
+      <div class="card breakdown-card">
+        <div class="card-head">
+          <h3>Porównanie odpowiedzi — pytanie po pytaniu</h3>
+          <p class="muted">Kliknij dowolne pytanie, aby rozwinąć komentarze ze spotkań specjalnościowych dla wszystkich 4 opcji.</p>
+        </div>
+        <div class="filter-bar" id="breakdown-filters"></div>
+        <div id="breakdown-list" class="breakdown-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: COMPARE ALL 4 -->
+    <section id="view-compare" class="view hidden">
+      <div class="card compare-intro">
+        <div class="compare-intro-top">
+          <div>
+            <h2>Porównanie wszystkich 4 specjalności SWPS</h2>
+            <p class="muted">
+              Zestawienie na podstawie nagrań spotkań specjalnościowych oraz harmonogramu studiów 2025/2026 (Psychologia, IOS niestacjonarne, Warszawa).
+            </p>
+          </div>
+          <button class="btn btn-primary" id="btn-compare-to-quiz" type="button">Wypełnij Latarnik →</button>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-scroll" id="compare-table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h3>Siatka 12 przedmiotów specjalnościowych (Semestry 5–7)</h3>
+        <p class="muted">Każda specjalność to 12 przedmiotów po 4 ECTS (łącznie 48 ECTS w ramach specjalności).</p>
+        <div class="courses-compare-grid" id="compare-courses-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Latarnik Specjalności SWPS</strong> · Narzędzie pomocnicze dla studentów psychologii (Wydział Psychologii w Warszawie, program 2025/2026).
+        Wynik ma charakter orientacyjny — przed ostatecznym wyborem warto zajrzeć do sylabusa i skonsultować się z opiekunem specjalności.
+      </p>
+      <p class="footer-back">
+        <a href="../">← rsulkowski.github.io</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
