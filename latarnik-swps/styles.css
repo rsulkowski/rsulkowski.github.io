@@ -1271,8 +1271,35 @@ body {
   }
 }
 
-/* Print */
+/* Print / PDF */
+@page {
+  margin: 12mm;
+}
+
 @media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --bg-card: #ffffff;
+    --bg-subtle: #f3f4f6;
+    --text: #0f172a;
+    --text-muted: #334155;
+    --border: #cbd5e1;
+    --border-strong: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: rgba(29, 78, 216, 0.14);
+    --star: #b45309;
+    --star-soft: #fef3c7;
+    --danger-soft: #fef2f2;
+    --danger-border: #dc2626;
+    --shadow: none;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .topbar,
   .winner-actions,
   .radar-controls,
@@ -1282,16 +1309,104 @@ body {
   .toast {
     display: none !important;
   }
+
   body {
-    background: #fff;
-    color: #000;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt;
   }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .main-content {
+    padding: 0;
+  }
+
   .card {
-    box-shadow: none;
-    break-inside: avoid;
-    border: 1px solid #ccc;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 16px;
   }
+
+  .winner-hero {
+    background: #ffffff !important;
+    break-inside: avoid;
+  }
+
+  .winner-score-box {
+    background: #f8fafc !important;
+  }
+
+  .muted,
+  .driver-reason,
+  .detail-box ul,
+  .detail-box p,
+  .semester-box ul,
+  .reason-mini-card p,
+  .radar-legend {
+    color: #334155 !important;
+  }
+
   .charts-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    break-inside: avoid;
+  }
+
+  .chart-card,
+  .driver-item,
+  .tension-item,
+  .detail-box,
+  .semester-box,
+  .breakdown-item {
+    break-inside: avoid;
+  }
+
+  .bar-track {
+    background: #e2e8f0 !important;
+    border: 1px solid #cbd5e1;
+  }
+
+  .driver-item,
+  .detail-box {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1;
+  }
+
+  .driver-item {
+    border-left-width: 4px !important;
+  }
+
+  .mini-badge,
+  .stance-chip {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+  }
+
+  .mini-badge.star {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+    border-color: #d97706 !important;
+  }
+
+  .tensions-box {
+    background: #fef2f2 !important;
+    border: 1px solid #dc2626 !important;
+  }
+
+  svg text {
+    fill: #0f172a !important;
+  }
+
+  svg polygon[fill="none"],
+  svg line {
+    stroke: #94a3b8 !important;
+    stroke-opacity: 0.9 !important;
   }
 }
